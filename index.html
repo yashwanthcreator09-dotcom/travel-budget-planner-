@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ The Quantum Llama Express ✨</title>
+    <meta name="description" content="AI-powered travel budget assistant to help you plan your next trip efficiently.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Marked.js for parsing Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Leaflet CSS and JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-top-header">
+        <h1>✨ The Quantum Llama Express ✨</h1>
+        <p>Your Intergalactic Travel & Budget Navigator</p>
+    </header>
+    <div class="dashboard-container">
+        <!-- Left Side: Discover Panel -->
+        <section class="discover-panel glass-panel">
+            <header class="discover-header">
+                <h2>Explore the World</h2>
+                <p>Click once for an AI budget, click again to calculate the driving road route between locations.</p>
+            </header>
+            
+            <div id="map" style="height: 450px; width: 100%; border-radius: 16px; margin-top: 15px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); z-index: 1;"></div>
+            
+            <div class="map-loading-indicator" id="map-loading" style="display: none; text-align: center; margin-top: 10px; color: #a0aec0; font-size: 0.9rem;">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span> Locating...
+            </div>
+
+            <div class="stats-section">
+                <div class="stat-box">
+                    <h4>200+</h4>
+                    <p>Destinations</p>
+                </div>
+                <div class="stat-box">
+                    <h4>₹0</h4>
+                    <p>Planning Fee</p>
+                </div>
+                <div class="stat-box">
+                    <h4>24/7</h4>
+                    <p>AI Support</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Side: Assistant Chat -->
+        <main class="chat-wrapper glass-panel">
+            <header class="chat-header">
+                <div class="header-info">
+                    <div class="avatar">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM11 19.93C7.05 19.43 4 16.05 4 12C4 7.95 7.05 4.57 11 4.07V19.93ZM13 4.07C16.95 4.57 20 7.95 20 12C20 16.05 16.95 19.43 13 19.93V4.07Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 id="main-title">Quantum Llama AI</h1>
+                        <p class="subtitle">Assistant</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="chat-container" id="chat-container">
+                <!-- Initial greeting message -->
+                <div class="message ai-message">
+                    <div class="message-content">
+                        <p>Greetings, Earthling! 🛸 I'm <strong>The Quantum Llama</strong>. I can calculate the precise monetary requirements for your planetary excursions. Where to?</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <form id="chat-form" class="input-wrapper">
+                    <input type="text" id="user-input" placeholder="e.g., A 5-day trip to Tokyo with ₹1,50,000..." autocomplete="off" required>
+                    <button type="submit" id="send-btn" aria-label="Send message">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
